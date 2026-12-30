@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معسكر التدريب (4 أيام) والاختبار — مركز القاهرة التعليمي</title>
+  <meta name="description" content="صفحة معسكر التأهيل والتدريب المكثف لمدة 4 أيام واختبار اعتماد موظفي الكول سنتر في مركز القاهرة التعليمي لمعادلة الدبلومات." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="cockpit-body">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <h1>معسكر التدريب المكثف (4 أيام) واختبار الاعتماد</h1>
+      <span class="topbar-pill">مركز القاهرة التعليمي • شرط استلام الخط: اجتياز الاختبار بنسبة 90% (9 من 10)</span>
+    </div>
+    <div class="topbar-actions">
+      <a href="index.html" id="link-back-cockpit" class="btn btn-primary">⬅️ العودة لشاشة المكالمات الموحدة</a>
+    </div>
+  </header>
+
+  <main class="training-wrap" style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between; gap:0.75rem; width:100%;">
+    <!-- 4-Day Bootcamp Plan -->
+    <section aria-label="خطة معسكر الـ 4 أيام">
+      <div class="days-grid" style="margin-bottom:0;">
+        <article class="day-card">
+          <span class="badge badge-ok">اليوم الأول</span>
+          <h3 style="margin-top:0.35rem;">خريطة المعادلات والشروط</h3>
+          <p style="margin:0; font-size:0.83rem; color:var(--ink-secondary);">
+            حفظ شروط المجموع (<strong>70%</strong> للـ 3 سنوات و<strong>50%</strong> للـ 5 سنوات والمعاهد)، ومواد المسارات الخمسة المحدثة (تجارة 3 و5، هندسة، حاسبات، زراعة، حقوق)، ومواعيد أغسطس وسبتمبر.
+          </p>
+        </article>
+
+        <article class="day-card">
+          <span class="badge badge-ok">اليوم الثاني</span>
+          <h3 style="margin-top:0.35rem;">تشريح باقة الـ 4,000 ج.م</h3>
+          <p style="margin:0; font-size:0.83rem; color:var(--ink-secondary);">
+            إتقان شرح المحاضرات الأونلاين وبنك امتحانات الأعوام السابقة، ونظام التقسيط (مقدم <strong>500 إلى 1,000 ج</strong> + <strong>3 دفعات</strong>)، وتوثيق إيصالات السنتر وإنستاباي وفودافون كاش.
+          </p>
+        </article>
+
+        <article class="day-card">
+          <span class="badge badge-ok">اليوم الثالث</span>
+          <h3 style="margin-top:0.35rem;">السكريبت والاعتراضات</h3>
+          <p style="margin:0; font-size:0.83rem; color:var(--ink-secondary);">
+            التدريب العملي على سكريبت (الصادر والوارد وولي الأمر)، إرسال قوالب الواتساب، والرد السريع في 3 ثوانٍ على أشهر <strong>15 اعتراضاً</strong> (السعر، الأونلاين، التأجيل).
+          </p>
+        </article>
+
+        <article class="day-card">
+          <span class="badge badge-ok">اليوم الرابع</span>
+          <h3 style="margin-top:0.35rem;">المحاكاة واختبار استلام الخط</h3>
+          <p style="margin:0; font-size:0.83rem; color:var(--ink-secondary);">
+            تنفيذ 5 مكالمات تمثيلية (Role-Play) شاملة فحص أمانة الأهلية، واجتياز <strong>اختبار الاعتماد بالأسفل</strong> قبل استلام أول 15 رقم طالب بإشراف مباشر.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Step-by-step Zero-Scroll Quiz -->
+    <section class="quiz-card" style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;" aria-labelledby="quiz-heading">
+      <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-light); padding-bottom:0.55rem;">
+        <h2 id="quiz-heading" style="font-size:1.05rem;">اختبار اعتماد الموظف الجديد — مركز القاهرة التعليمي</h2>
+        <span id="quiz-progress" class="badge badge-ok">السؤال 1 من 10</span>
+      </div>
+
+      <div id="quiz-stage" style="padding:0.75rem 0; flex:1; display:flex; flex-direction:column; justify-content:center;">
+        <!-- Populated by training.js -->
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border-light); padding-top:0.55rem;">
+        <button type="button" id="btn-prev-q" class="btn btn-outline">السؤال السابق</button>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" id="btn-restart-q" class="btn btn-outline" style="display:none;">إعادة الاختبار</button>
+          <button type="button" id="btn-next-q" class="btn btn-primary">السؤال التالي ⬅️</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="training.js"></script>
+</body>
+</html>
