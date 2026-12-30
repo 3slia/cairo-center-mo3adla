@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة كول سنتر مركز القاهرة التعليمي — إدارة وتأهيل وتدريب معادلة الدبلومات</title>
+  <meta name="description" content="المنصة التشغيلية والتدريبية المتكاملة لفريق كول سنتر مركز القاهرة التعليمي لمعادلات الدبلومات والمعاهد الفنية: فاحص الأهلية، حاسبة الأقساط والعمولات، السكريبتات، قوالب الواتساب، والرد على الاعتراضات." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-title">
+        <h1>منصة كول سنتر مركز القاهرة التعليمي</h1>
+        <p class="brand-subtitle">منظومة التشغيل والتأهيل والمبيعات لمعادلات الدبلومات والمعاهد الفنية (تجارة • هندسة • حاسبات • زراعة • حقوق)</p>
+      </div>
+      <div class="header-metrics" aria-label="ملخص الباقة المعتمدة">
+        <div class="metric-chip">إجمالي الباقة: <strong>4,000 ج.م</strong></div>
+        <div class="metric-chip">المقدم: <strong>500 – 1,000 ج.م</strong> + 3 دفعات</div>
+        <div class="metric-chip">الفريق: <strong>5 موظفين</strong> (10 ص – 10 م)</div>
+        <div class="metric-chip">الدفع: <strong>السنتر • إنستاباي • فودافون كاش</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="أقسام المنصة">
+    <div class="nav-inner" role="tablist">
+      <button type="button" id="nav-btn-eligibility" class="nav-tab active" data-target="tab-eligibility" role="tab" aria-selected="true">1. فاحص الأهلية والمواد</button>
+      <button type="button" id="nav-btn-calculator" class="nav-tab" data-target="tab-calculator" role="tab" aria-selected="false">2. حاسبة الأقساط والعمولات</button>
+      <button type="button" id="nav-btn-scripts" class="nav-tab" data-target="tab-scripts" role="tab" aria-selected="false">3. سكريبتات المكالمات</button>
+      <button type="button" id="nav-btn-whatsapp" class="nav-tab" data-target="tab-whatsapp" role="tab" aria-selected="false">4. رسائل الواتساب والمتابعة</button>
+      <button type="button" id="nav-btn-objections" class="nav-tab" data-target="tab-objections" role="tab" aria-selected="false">5. الرد على الاعتراضات (15)</button>
+      <button type="button" id="nav-btn-operations" class="nav-tab" data-target="tab-operations" role="tab" aria-selected="false">6. الشفتات وتقييم QA وExcel</button>
+      <button type="button" id="nav-btn-training" class="nav-tab" data-target="tab-training" role="tab" aria-selected="false">7. معسكر التدريب والاختبار</button>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <!-- TAB 1: ELIGIBILITY & ACADEMIC CHECKER -->
+    <section id="tab-eligibility" class="tab-panel active" role="tabpanel" aria-labelledby="nav-btn-eligibility">
+      <div class="section-head">
+        <h2>فاحص الأهلية الأكاديمية والمقررات (ضوابط المجلس الأعلى للجامعات)</h2>
+        <p>استخدم هذه الأداة في أول 60 ثانية من المكالمة للتأكد من أحقية الطالب القانونية ومعرفة المواد المحدثة المقررة عليه قبل طرح السعر.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>بيانات الطالب المتصل</h3>
+          <div class="form-group">
+            <label class="form-label" for="elig-track">الكلية المستهدفة في المعادلة</label>
+            <select id="elig-track" class="form-select">
+              <option value="commerce">معادلة كلية التجارة</option>
+              <option value="engineering">معادلة كلية الهندسة</option>
+              <option value="cs">معادلة كلية الحاسبات والمعلومات والذكاء الاصطناعي</option>
+              <option value="agriculture">معادلة كلية الزراعة</option>
+              <option value="law">معادلة كلية الحقوق (شعبة قانون)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="elig-cert">نوع الشهادة الحالية للطالب</label>
+            <select id="elig-cert" class="form-select">
+              <option value="dip3">دبلوم فني نظام 3 سنوات (أو تكنولوجيا تطبيقية)</option>
+              <option value="dip5">دبلوم فني متقدم نظام 5 سنوات</option>
+              <option value="inst">معهد فني متوسط (سنتان بعد الثانوية)</option>
+              <option value="inst_law">معهد فني تجاري — شعبة قانون</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="elig-score">مجموع الطالب الكلي (%)</label>
+              <input type="number" id="elig-score" class="form-input" min="40" max="100" step="0.5" value="75" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="elig-student-name">اسم الطالب (لتخصيص الجملة)</label>
+              <input type="text" id="elig-student-name" class="form-input" placeholder="مثال: يوسف" value="يوسف" />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="elig-result-container">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 1.25rem;">
+        <h3>الجدول المرجعي السريع لجميع مسارات المعادلة</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المسار</th>
+                <th>المؤهل المطلوب</th>
+                <th>شرط المجموع</th>
+                <th>المواد المقررة (المحدثة)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>تجارة (نظام 3 سنوات)</strong></td>
+                <td>دبلوم تجارة 3 سنوات</td>
+                <td><span class="badge badge-amber">70% فأكثر</span></td>
+                <td>4 مواد: الرياضة، اللغة الأولى (إنجليزي/فرنسي)، السلوك التنظيمي، تكنولوجيا المعلومات</td>
+              </tr>
+              <tr>
+                <td><strong>تجارة (5 سنوات ومعاهد)</strong></td>
+                <td>دبلوم تجارة 5 سنوات / معهد فني تجاري</td>
+                <td><span class="badge badge-green">50% فأكثر (النجاح)</span></td>
+                <td>4 مواد: الإحصاء الرياضي، دراسات تجارية بالإنجليزية، المحاسبة، تكنولوجيا المعلومات</td>
+              </tr>
+              <tr>
+                <td><strong>كلية الهندسة</strong></td>
+                <td>صنايع 3 و5 سنوات / تكنولوجيا تطبيقية / معهد فني صناعي</td>
+                <td><span class="badge badge-amber">70% للـ 3 سنوات</span> / <span class="badge badge-green">50% للـ 5 والمعاهد</span></td>
+                <td>6 مواد: رياضة 1 (جبر وفراغية)، رياضة 2 (تفاضل وتكامل)، فيزياء، ميكانيكا، كيمياء، لغة إنجليزية</td>
+              </tr>
+              <tr>
+                <td><strong>حاسبات وذكاء اصطناعي</strong></td>
+                <td>صنايع 3 و5 سنوات / تكنولوجيا تطبيقية / معهد فني صناعي</td>
+                <td><span class="badge badge-amber">70% للـ 3 سنوات</span> / <span class="badge badge-green">50% للـ 5 والمعاهد</span></td>
+                <td>4 مواد فقط: رياضة 1 (جبر وفراغية)، رياضة 2 (تفاضل وتكامل)، فيزياء، لغة إنجليزية</td>
+              </tr>
+              <tr>
+                <td><strong>كلية الزراعة</strong></td>
+                <td>دبلوم زراعة 3 سنوات | أو 5 سنوات ومعهد شعبة معامل بيولوجية</td>
+                <td><span class="badge badge-amber">70% للـ 3 سنوات</span> / <span class="badge badge-green">50% للـ 5 والمعاهد</span></td>
+                <td>3 سنوات (6 مواد: جبر ومثلثات، تفاضل وتكامل، ميكانيكا، طبيعة، كيمياء، إنجليزي) | 5 سنوات ومعاهد (3 مواد: كيمياء، أحياء، إنجليزي)</td>
+              </tr>
+              <tr>
+                <td><strong>كلية الحقوق</strong></td>
+                <td>معهد فني تجاري (شعبة قانون حصراً)</td>
+                <td><span class="badge badge-green">50% فأكثر (النجاح)</span></td>
+                <td>3 مواد: مبادئ مدخل العلوم القانونية، مبادئ القانون الدستوري، إحدى اللغتين (إنجليزي/فرنسي)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INSTALLMENT & COMMISSION CALCULATOR -->
+    <section id="tab-calculator" class="tab-panel" role="tabpanel" aria-labelledby="nav-btn-calculator">
+      <div class="section-head">
+        <h2>حاسبة باقة الـ 4,000 ج.م وجدولة الأقساط الثلاثة وعمولة الموظف</h2>
+        <p>احسب جدول دفعات الطالب في ثانية واحدة وانسخ رسالة التفعيل، أو احسب عمولتك الشهرية وفق شرائح التحصيل والجودة.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Student Installment Calculator -->
+        <div class="panel">
+          <h3>أولاً: حاسبة تقسيط الطالب (باقة 4,000 ج.م)</h3>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="calc-student">اسم الطالب الثلاثي</label>
+              <input type="text" id="calc-student" class="form-input" value="أحمد محمد علي" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="calc-phone">رقم واتساب الطالب (اختياري للإرسال)</label>
+              <input type="tel" id="calc-phone" class="form-input" placeholder="010xxxxxxxx" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="calc-deposit">قيمة المقدم المدفوع اليوم (ج.م)</label>
+              <input type="number" id="calc-deposit" class="form-input" min="500" max="4000" step="100" value="1000" />
+              <div class="btn-row" style="margin-top: 0.45rem;">
+                <button type="button" class="btn btn-outline btn-sm quick-deposit" data-val="500">مقدم 500 ج</button>
+                <button type="button" class="btn btn-outline btn-sm quick-deposit" data-val="1000">مقدم 1,000 ج (موصى به)</button>
+                <button type="button" class="btn btn-outline btn-sm quick-deposit" data-val="4000">سداد كامل 4,000 ج</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="calc-method">وسيلة الدفع المعتمدة</label>
+              <select id="calc-method" class="form-select">
+                <option value="إنستاباي (InstaPay)">إنستاباي (InstaPay)</option>
+                <option value="فودافون كاش (Vodafone Cash)">فودافون كاش (Vodafone Cash)</option>
+                <option value="مقر مركز القاهرة التعليمي">نقداً بمقر مركز القاهرة التعليمي</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="panel-subtle" id="installment-breakdown" style="margin-bottom: 1rem;">
+            <!-- Populated by app.js -->
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btn-copy-installment-msg" class="btn btn-primary">نسخ رسالة جدول الأقساط للطالب</button>
+            <button type="button" id="btn-wa-installment-msg" class="btn btn-whatsapp">إرسال الجدول عبر واتساب</button>
+          </div>
+        </div>
+
+        <!-- Agent Commission Calculator -->
+        <div class="panel">
+          <h3>ثانياً: حاسبة عمولة الموظف الشهرية (نظام 60% مقدم + 40% أقساط)</h3>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="comm-role">الدور والتارجت الشهري</label>
+              <select id="comm-role" class="form-select">
+                <option value="25">أخصائي مبيعات — موسم عادي (تارجت 25 طالباً)</option>
+                <option value="18">قائد فريق عامل 70% — موسم عادي (تارجت 18 طالباً)</option>
+                <option value="45">أخصائي مبيعات — موسم الذروة (تارجت 45 طالباً)</option>
+                <option value="32">قائد فريق عامل 70% — موسم الذروة (تارجت 32 طالباً)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="comm-qa">متوسط تقييم الجودة (QA %)</label>
+              <input type="number" id="comm-qa" class="form-input" min="50" max="100" value="88" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="comm-high-dep">عدد طلاب بمقدم 1,000 ج+</label>
+              <input type="number" id="comm-high-dep" class="form-input" min="0" max="200" value="17" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="comm-low-dep">عدد طلاب بمقدم 500 – 999 ج</label>
+              <input type="number" id="comm-low-dep" class="form-input" min="0" max="200" value="8" />
+            </div>
+          </div>
+
+          <div id="commission-result">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CALL SCRIPTS -->
+    <section id="tab-scripts" class="tab-panel" role="tabpanel" aria-labelledby="nav-btn-scripts">
+      <div class="section-head">
+        <h2>سكريبتات المكالمات التفاعلية — مركز القاهرة التعليمي</h2>
+        <p>أدخل اسمك واسم المتصل والكلية بالأسفل ليتم تحديث نص المكالمة بالكامل أمامك تلقائياً أثناء الاتصال.</p>
+      </div>
+
+      <div class="panel" style="margin-bottom: 1.25rem;">
+        <div class="grid-3">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="scr-agent">اسم الموظف</label>
+            <input type="text" id="scr-agent" class="form-input" value="سارة" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="scr-student">اسم الطالب</label>
+            <input type="text" id="scr-student" class="form-input" value="يوسف" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="scr-faculty">مسار المعادلة</label>
+            <select id="scr-faculty" class="form-select">
+              <option value="تجارة (3 سنوات)">معادلة كلية التجارة (3 سنوات)</option>
+              <option value="تجارة (5 سنوات ومعاهد)">معادلة كلية التجارة (5 سنوات ومعاهد)</option>
+              <option value="الهندسة">معادلة كلية الهندسة</option>
+              <option value="الحاسبات والذكاء الاصطناعي">معادلة كلية الحاسبات والذكاء الاصطناعي</option>
+              <option value="الزراعة">معادلة كلية الزراعة</option>
+              <option value="الحقوق">معادلة كلية الحقوق</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top: 1rem;">
+          <button type="button" class="btn btn-primary script-type-btn" data-script="outbound">مكالمة صادرة (طالب سجل في إعلان)</button>
+          <button type="button" class="btn btn-outline script-type-btn" data-script="inbound">مكالمة واردة ("المعادلة بكام؟")</button>
+          <button type="button" class="btn btn-outline script-type-btn" data-script="parent">مكالمة ولي الأمر (الأب / الأم)</button>
+        </div>
+      </div>
+
+      <article class="panel" id="script-display" style="padding: 0.5rem 1.25rem;">
+        <!-- Populated by app.js -->
+      </article>
+    </section>
+
+    <!-- TAB 4: WHATSAPP STUDIO -->
+    <section id="tab-whatsapp" class="tab-panel" role="tabpanel" aria-labelledby="nav-btn-whatsapp">
+      <div class="section-head">
+        <h2>استوديو قوالب الواتساب الرسمية وخطة متابعة الـ 14 يوماً</h2>
+        <p>احفظ بيانات التحويل الرسمية لمركز القاهرة التعليمي مرة واحدة، وانسخ أو أرسل أي قالب بضغطة زر.</p>
+      </div>
+
+      <div class="panel" style="margin-bottom: 1.25rem;">
+        <h3>إعدادات بيانات الدفع والعنوان (تُحفظ تلقائياً على جهازك وتُدمج في كل الرسائل)</h3>
+        <div class="grid-3">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="cfg-address">عنوان مقر مركز القاهرة التعليمي</label>
+            <input type="text" id="cfg-address" class="form-input" placeholder="مثال: القاهرة - العباسية / الجيزة..." />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="cfg-instapay">حساب إنستاباي الرسمي (IPA)</label>
+            <input type="text" id="cfg-instapay" class="form-input" placeholder="مثال: cairocenter@instapay" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="cfg-vf">رقم فودافون كاش الرسمي</label>
+            <input type="text" id="cfg-vf" class="form-input" placeholder="مثال: 010xxxxxxxx" />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" id="wa-templates-grid">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- TAB 5: OBJECTION HANDLING -->
+    <section id="tab-objections" class="tab-panel" role="tabpanel" aria-labelledby="nav-btn-objections">
+      <div class="section-head">
+        <h2>موسوعة الرد الفوري على الاعتراضات (15 سيناريو عملياً)</h2>
+        <p>ابحث بكلمة واحدة أثناء المكالمة (مثل: غالي، أونلاين، فودافون، النتيجة، بابا، ضعيف) ليظهر لك الرد النموذجي وسؤال الإغلاق فوراً.</p>
+      </div>
+
+      <div class="panel" style="margin-bottom: 1.25rem;">
+        <div class="grid-2">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="obj-search">بحث سريع أثناء المكالمة</label>
+            <input type="search" id="obj-search" class="form-input" placeholder="اكتب كلمة من كلام الطالب (مثال: غالي، أونلاين، 500، النتيجة...)" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="obj-cat">تصفية حسب نوع الاعتراض</label>
+            <select id="obj-cat" class="form-select">
+              <option value="all">جميع الاعتراضات (15)</option>
+              <option value="price">اعتراضات السعر والتقسيط (4,000 ج.م)</option>
+              <option value="online">اعتراضات الأونلاين وثقة الدفع</option>
+              <option value="academic">اعتراضات صعوبة المواد وضمان النجاح</option>
+              <option value="delay">اعتراضات التأجيل وولي الأمر</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="objections-list">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- TAB 6: OPERATIONS, SHIFTS, QA SCORECARD & EXCEL DOWNLOADS -->
+    <section id="tab-operations" class="tab-panel" role="tabpanel" aria-labelledby="nav-btn-operations">
+      <div class="section-head">
+        <h2>إدارة شفتات الـ 5 موظفين، بطاقة تقييم المكالمات (QA)، وقوالب Excel</h2>
+        <p>جدول التغطية الأسبوعي (10 صباحاً – 10 مساءً)، أداة تقييم المكالمات التفاعلية من 100 درجة، وروابط تحميل شيتات المتابعة.</p>
+      </div>
+
+      <div class="panel" style="margin-bottom: 1.25rem;">
+        <h3>تحميل قوالب الإدارة الجاهزة لبرنامج Excel و Google Sheets</h3>
+        <p style="color: var(--ink-secondary); margin-top:0;">الملفات مجهزة بترميز عربي كامل (UTF-8-BOM) لتفتح مباشرة على Excel دون أي مشكلة في الحروف:</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="05-templates-and-tools/daily-kpi-and-commission-tracker.csv" download>تحميل شيت التارجت والـ KPIs والعمولات (CSV/Excel)</a>
+          <a class="btn btn-outline" href="05-templates-and-tools/shift-and-installment-followup-tracker.csv" download>تحميل شيت متابعة الطلاب والأقساط الثلاثة (CSV/Excel)</a>
+          <a class="btn btn-outline" href="05-templates-and-tools/qa-call-evaluation-scorecard.csv" download>تحميل بطاقة تقييم جودة المكالمات (CSV/Excel)</a>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom: 1.25rem;">
+        <h3>جدول الشفتات الأسبوعي لفريق الـ 5 موظفين (ذروة مشتركة يومياً من 2:00 م حتى 6:00 م)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الموظف والدور</th>
+                <th>السبت</th>
+                <th>الأحد</th>
+                <th>الاثنين</th>
+                <th>الثلاثاء</th>
+                <th>الأربعاء</th>
+                <th>الخميس</th>
+                <th>الجمعة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. قائد الفريق العامل (70% تارجت + إشراف)</strong></td>
+                <td>مسائي (2–10)</td>
+                <td>مسائي (2–10)</td>
+                <td>مسائي (2–10)</td>
+                <td><span class="badge badge-red">إجازة</span></td>
+                <td>مسائي (2–10)</td>
+                <td>مسائي (2–10)</td>
+                <td>مسائي (2–10)</td>
+              </tr>
+              <tr>
+                <td><strong>2. أخصائي مبيعات (1) — تجارة/حقوق</strong></td>
+                <td>صباحي (10–6)</td>
+                <td><span class="badge badge-red">إجازة</span></td>
+                <td>صباحي (10–6)</td>
+                <td>صباحي (10–6)</td>
+                <td>صباحي (10–6)</td>
+                <td>صباحي (10–6)</td>
+                <td>صباحي (10–6)</td>
+              </tr>
+              <tr>
+                <td><strong>3. أخصائي مبيعات (2) — تجارة/زراعة</strong></td>
+                <td>مسائي (2–10)</td>
+                <td>صباحي (10–6)</td>
+                <td><span class="badge badge-red">إجازة</span></td>
+                <td>مسائي (2–10)</td>
+                <td>مسائي (2–10)</td>
+                <td>مسائي (2–10)</td>
+                <td>مسائي (2–10)</td>
+              </tr>
+              <tr>
+                <td><strong>4. أخصائي مبيعات (3) — هندسة/حاسبات</strong></td>
+                <td>صباحي (10–6)</td>
+                <td>صباحي (10–6)</td>
+                <td>مسائي (2–10)</td>
+                <td>مسائي (2–10)</td>
+                <td><span class="badge badge-red">إجازة</span></td>
+                <td>صباحي (10–6)</td>
+                <td>صباحي (10–6)</td>
+              </tr>
+              <tr>
+                <td><strong>5. أخصائي مبيعات (4) — هندسة/حاسبات</strong></td>
+                <td>مسائي (2–10)</td>
+                <td>مسائي (2–10)</td>
+                <td>صباحي (10–6)</td>
+                <td>صباحي (10–6)</td>
+                <td>صباحي (10–6)</td>
+                <td><span class="badge badge-red">إجازة</span></td>
+                <td>مسائي (2–10)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>بطاقة تقييم جودة المكالمة التفاعلية (QA Call Evaluation — من 100 درجة)</h3>
+        <div id="qa-interactive-box">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: 7-DAY BOOTCAMP & CERTIFICATION QUIZ -->
+    <section id="tab-training" class="tab-panel" role="tabpanel" aria-labelledby="nav-btn-training">
+      <div class="section-head">
+        <h2>معسكر التأهيل (7 أيام) واختبار اعتماد الموظف الجديد</h2>
+        <p>لا يستلم أي موظف جديد أرقام طلاب حقيقيين إلا بعد إتمام المعسكر واجتياز الاختبار التفاعلي أدناه بنسبة 85% فأعلى.</p>
+      </div>
+
+      <div class="panel" style="margin-bottom: 1.25rem;">
+        <h3>خريطة معسكر الـ 7 أيام لتأهيل موظف كول سنتر المعادلة من الصفر</h3>
+        <div class="grid-3">
+          <div class="panel-subtle"><strong>اليوم 1: خريطة المعادلات</strong><br/>إتقان شروط المجموع (70% للـ 3 سنوات و50% للـ 5 سنوات والمعاهد) ومواد المسارات الخمسة المحدثة.</div>
+          <div class="panel-subtle"><strong>اليوم 2: تشريح باقة المركز</strong><br/>فهم منصة الأونلاين، بنك امتحانات الأعوام السابقة، حسابات مقدم 500–1,000 ج والـ 3 دفعات، وتوثيق الدفع.</div>
+          <div class="panel-subtle"><strong>اليوم 3: هندسة المكالمة</strong><br/>سيكولوجية طالب الدبلوم وولي الأمر، والتدريب على الخطوات الـ 7 للمكالمة البيعية.</div>
+          <div class="panel-subtle"><strong>اليوم 4: الاعتراضات والواتساب</strong><br/>التدريب السريع على الـ 15 اعتراضاً وإتقان قوالب الواتساب والريكوردات الصوتية القصيرة.</div>
+          <div class="panel-subtle"><strong>اليوم 5: الاستماع الميداني</strong><br/>الجلوس مع قائد الفريق لسماع 15 مكالمة حقيقية وتحليل 5 مكالمات ببطاقة الـ QA.</div>
+          <div class="panel-subtle"><strong>اليوم 6 و7: المحاكاة والاعتماد</strong><br/>تنفيذ 6 مكالمات تمثيلية واجتياز اختبار الاعتماد بنسبة 85%+ قبل استلام أول 15 رقم بإشراف مباشر.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>اختبار الاعتماد التفاعلي للموظف الجديد (10 أسئلة أساسية حاسمة — شرط النجاح 9/10 أو 8.5+)</h3>
+        <form id="quiz-form">
+          <div id="quiz-questions-container"></div>
+          <div class="btn-row" style="margin-top: 1rem;">
+            <button type="submit" id="btn-submit-quiz" class="btn btn-primary">تصحيح الاختبار وإظهار النتيجة</button>
+            <button type="button" id="btn-reset-quiz" class="btn btn-outline">إعادة الاختبار</button>
+          </div>
+        </form>
+        <div id="quiz-result-box" style="margin-top: 1rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    منظومة إدارة وتأهيل وتدريب الكول سنتر — <strong>مركز القاهرة التعليمي</strong> لمعادلة الدبلومات والمعاهد الفنية
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">تم النسخ بنجاح</div>
+  <script src="app.js"></script>
+</body>
+</html>
